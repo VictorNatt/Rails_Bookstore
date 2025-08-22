@@ -1,0 +1,13 @@
+<% content_for :title, "Editing book" %>
+
+<h1>Editar livro</h1>
+
+<%= render "form", book: @book %>
+
+<br>
+
+<div>
+  <%= link_to "Voltar", books_path, class: "btn btn-link" %>
+</div>
+
+<% I18n.t('.title') %>

@@ -1,0 +1,9 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @person %>
+
+<div class="action">
+  <%= link_to "Editar", edit_person_path(@person), class:"btn-link" %> 
+  <%= button_to "Excluir", @person, method: :delete, class:"btn" %>
+  <%= link_to "Voltar", people_path, class:"btn-link"%>
+</div>

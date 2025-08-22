@@ -1,0 +1,31 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Loans" %>
+
+<h1>Emprestimos</h1>
+
+<table>
+  <thead>
+    <tr>
+      <th>Pessoa</th>
+      <th>Livro</th>
+      <th>Ações</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <% @loans.each do |loan| %>
+      <tr>
+        <td><%= loan.person.name %></td>
+        <td><%= loan.book.title %></td>
+        <td class="action">
+          <%= link_to "Editar", edit_loan_path(loan), class: "btn-link" %>
+          <%= button_to "Excluir", loan, method: :delete, data: { turbo_confirm: "Tem certeza que deseja excluir este empréstimo?" }, class: "btn" %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<%= link_to "Novo Empréstimo", new_loan_path, class: "btn-new" %>
+

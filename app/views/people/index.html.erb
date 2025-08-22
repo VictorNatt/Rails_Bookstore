@@ -1,0 +1,16 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "People" %>
+
+<h1>Pessoas</h1>
+
+<div id="people">
+  <% @people.each do |person| %>
+    <div class="person-card">
+      <p><%= person.name %></p>
+      <%= link_to "Visualizar", person, class: "btn-link" %>
+    </div>
+  <% end %>
+</div>
+
+<%= link_to "Nova pessoa", new_person_path,  class: "btn-new" %>

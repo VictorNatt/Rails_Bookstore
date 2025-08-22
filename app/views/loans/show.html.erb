@@ -1,0 +1,9 @@
+<p class="notice"><%= notice %></p>
+
+<%= render @loan %>
+
+<div class="action">
+  <%= link_to "Editar", edit_loan_path(@loan), class: "btn-link" %>
+  <%= button_to "Excluir", @loan, method: :delete, data: { turbo_confirm: "Tem certeza?" }, class: "btn" %>
+  <%= link_to "Voltar", loans_path, class: "btn-link" %>
+</div>

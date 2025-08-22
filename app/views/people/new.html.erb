@@ -1,0 +1,11 @@
+<% content_for :title, "New person" %>
+
+<h1>Nova pessoa</h1>
+
+<%= render "form", person: @person %>
+
+<br>
+
+<div>
+  <%= link_to "Voltar", people_path, class:"btn-link" %>
+</div>

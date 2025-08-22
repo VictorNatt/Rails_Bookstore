@@ -1,0 +1,35 @@
+<%= form_with(model: loan) do |form| %>
+  <% if loan.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(loan.errors.count, "erro") %>:</h2>
+      <ul>
+        <% loan.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <%= form.label :person_name, "Pessoa" %>
+    <%= form.text_field :person_name, list: "people-list", value: loan.person&.name %>
+    <datalist id="people-list">
+      <% Person.all.each do |person| %>
+        <option value="<%= person.name %>"></option>
+      <% end %>
+    </datalist>
+  </div>
+
+  <div class="field">
+    <%= form.label :book_title, "Livro" %>
+    <%= form.text_field :book_title, list: "books-list", value: loan.book&.title %>
+    <datalist id="books-list">
+      <% Book.all.each do |book| %>
+        <option value="<%= book.title %>"></option>
+      <% end %>
+    </datalist>
+  </div>
+  <div class="actions">
+    <%= form.submit "Salvar", class:"btn" %>
+  </div>
+<% end %>

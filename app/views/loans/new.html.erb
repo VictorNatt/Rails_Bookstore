@@ -1,0 +1,11 @@
+<% content_for :title, "New loan" %>
+
+<h1>Novo emprestimo</h1>
+
+<%= render "form", loan: @loan %>
+
+<br>
+
+<div>
+  <%= link_to "Voltar", loans_path, class:"btn-link" %>
+</div>
